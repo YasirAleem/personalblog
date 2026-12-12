@@ -1,0 +1,23 @@
+{
+  "name": "yasir-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/rss": "4.0.18",
+    "@waline/client": "^3.15.2",
+    "astro": "6.4.8",
+    "astro-pure": "1.4.9",
+    "sharp": "^0.34.5",
+    "@fontsource-variable/inter": "^5.2.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.9",
+    "typescript": "^6.0.3"
+  }
+}

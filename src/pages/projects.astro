@@ -1,0 +1,12 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Projects from '@/components/Projects.astro'
+import { Button } from 'astro-pure/user'
+---
+<BaseLayout meta={{ title: 'Projects' }}>
+  <Button title='Back' href='/' variant='back' />
+  <main class='max-w-3xl mx-auto my-10'>
+    <h1 class='text-3xl font-medium mb-8'>Projects</h1>
+    <Projects />
+  </main>
+</BaseLayout>
