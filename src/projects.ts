@@ -9,6 +9,6 @@ export const projects = [
     title: 'Habit tracker (demo)',
     description: 'A sample app for logging daily habits and tracking weekly streaks.',
     tools: ['React', 'TypeScript', 'SQLite'],
-    href: 'https://example.com/'
+    href: '/blog/habit-tracker'
   }
 ]
