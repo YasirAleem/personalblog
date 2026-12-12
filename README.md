@@ -41,6 +41,8 @@ Pagefind indexes the production build; use preview to test search.
 
 ### Vercel
 
-Import the GitHub repository in Vercel. Use the Astro preset, repository root, `npm run build`, and `dist/` (the defaults). Set `main` as the production branch. No server adapter is needed.
+GitHub Actions deploys through the Vercel CLI without the Vercel GitHub integration. Keep the integration disconnected to avoid duplicate deployments. The project uses Node.js 24, the Astro preset, `npm run build`, and `dist/`.
+
+Set repository Actions secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID`, and `VERCEL_PROJECT_ID`. Every PR targeting `main` runs checks and a build. Same-repository PRs (except Dependabot) also get a preview. Pushes to `main` deploy to production after checks pass. Find the deployment link in the Actions run summary. Vercel rebuilds the source with the target environment’s settings.
 
 Canonical URLs, RSS, and the sitemap use `VERCEL_PROJECT_PRODUCTION_URL` even in previews, falling back to `VERCEL_URL` and then `http://localhost:4321`. Leave Vercel system environment variables enabled or set `SITE_URL` to a full origin such as `https://your-domain.example` to override automatic detection.
