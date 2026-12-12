@@ -1,0 +1,52 @@
+---
+import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
+import { PostPreview } from 'astro-pure/components/pages'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import Projects from '@/components/Projects.astro'
+
+const recent = sortMDByDate(await getBlogCollection()).slice(0, 3)
+---
+<BaseLayout meta={{ title: 'Portfolio & Blog' }}>
+  <main class='pb-12'>
+    <header class='intro'>
+      <h1>Hi, I’m Yasir.</h1>
+      <p>I build things for the web and write about what I learn along the way.</p>
+      <a href='/projects'>View projects <span aria-hidden='true'>→</span></a>
+    </header>
+    <div class='mx-auto max-w-3xl'>
+      <section>
+        <h2>Selected work</h2>
+        <Projects />
+      </section>
+      <section>
+        <div class='flex justify-between items-baseline'>
+          <h2>Latest writing</h2>
+          <a href='/blog' class='text-sm text-muted-foreground'>All posts →</a>
+        </div>
+        <ul class='flex flex-col gap-6'>
+          {recent.map(post => <PostPreview {post} detailed />)}
+        </ul>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
+<style>
+  .intro {
+    background: #e7f3f7 url('/hills.svg') center right / cover no-repeat;
+    border-radius: 1.25rem;
+    color: #102f43;
+    padding: clamp(2rem, 5vw, 4rem);
+  }
+  h1 { font-size: clamp(2.4rem, 5vw, 3.65rem); font-weight: 650; line-height: 1.1; letter-spacing: -.055em; }
+  p { max-width: 23rem; font-size: 1.1rem; margin: 1rem 0 1.5rem; line-height: 1.6; }
+  .intro a { display: inline-flex; gap: 1rem; background: #184660; padding: .7rem 1.15rem; color: white; border-radius: 2rem; font-size: .9rem; font-weight: 550; }
+  .intro a:hover { background: #102f43; }
+  h2 { margin: 2.75rem 0 1.15rem; font-size: 1.45rem; font-weight: 600; letter-spacing: -.035em; }
+  @media (max-width: 950px) {
+    .intro { background-size: auto 100%; background-position: 40% bottom; }
+  }
+  @media (max-width: 720px) {
+    .intro { background: linear-gradient(#e7f3f7 52%, transparent 78%), url('/hills.svg') right bottom / auto 12rem no-repeat; padding: 2rem 1.5rem 9rem; }
+    p { font-size: 1rem; }
+  }
+</style>
